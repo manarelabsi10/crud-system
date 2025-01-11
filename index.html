@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD SYSTEM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Bree+Serif&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&family=Pacifico&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Righteous&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="./main.css" />
+  </head>
+
+  <body>
+    <div class="row m-auto">
+      <h1 class="text-center my-5">CRUD SYSTEM</h1>
+    </div>
+
+    <div class="w-50 mx-auto">
+      <label for="name">Product Name</label>
+      <input
+        type="text"
+        oninput="validName ()"
+        class="form-control mb-2"
+        id="name"
+      />
+      <div
+        id="alertName"
+        class="alert alert-danger border-0 bg-white text-danger p-0 mb-3 d-none"
+        role="alert"
+      >
+        must start with upperCase character!
+      </div>
+      <label for="price">Product Price</label>
+      <input
+        type="number"
+        oninput="validPrice ()"
+        class="form-control mb-2"
+        id="price"
+      />
+      <div
+        id="alertPrice"
+        class="alert alert-danger border-0 bg-white text-danger p-0 mb-3 d-none"
+        role="alert"
+      >
+        must be a number with up to 10 digits!
+      </div>
+      <label for="category">Product Category</label>
+      <input
+        type="text"
+        oninput="validCategory()"
+        class="form-control mb-2"
+        id="category"
+      />
+      <div
+        id="alertcategory"
+        class="alert alert-danger border-0 bg-white text-danger p-0 mb-3 d-none"
+        role="alert"
+      >
+        must be a enter TV , Screen , Electronics or Phone!
+      </div>
+
+      <label for="img">Product image</label>
+      <input
+        type="file"
+        onchange="validImage()"
+        class="form-control mb-2"
+        id="img"
+      />
+      <div
+        id="alertImg"
+        class="alert alert-danger border-0 bg-white text-danger p-0 mb-3 d-none"
+        role="alert"
+      >
+        must be jpg , png , svg , jpeg or avif!
+      </div>
+
+      <label for="desc">Product Description</label>
+      <textarea
+        type="file"
+        oninput="validDescription()"
+        class="form-control mb-3"
+        id="desc"
+      ></textarea>
+      <div
+        id="alertDesc"
+        class="alert alert-danger border-0 bg-white text-danger p-0 mb-3 d-none"
+        role="alert"
+      >
+        must be enter the Description of the product!
+      </div>
+
+      <button
+        id="addBtn"
+        class="w-100 btn btn-outline-success d-block"
+        onclick="addProduct()"
+      >
+        Add Product
+      </button>
+      <button
+        id="updateBtn"
+        class="w-100 btn btn-outline-warning d-none"
+        onclick="updateProduct()"
+      >
+        Update Product
+      </button>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        oninput="searchByName(this.value)"
+        class="form-control w-50 mx-auto mt-5"
+        placeholder="search by Name...."
+      />
+    </div>
+
+    <div class="w-75 mx-auto mt-5">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Index</th>
+            <th>Img</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Desc</th>
+            <th>Delete</th>
+            <th>UpDate</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <script src="./bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+body{
+    background-color: #f5fde4;
+}
+
+.row h1{
+    font-size: 50px;
+    font-weight: 900;
+    font-family: "Sour Gummy", serif;
+    color: #198754;
+}
+label{
+    color: #198754;
+}
